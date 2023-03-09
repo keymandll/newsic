@@ -1,0 +1,98 @@
+version: '3.5'
+services:
+  database:
+    image: mongo:latest
+    container_name: database
+    restart: always
+    command: --quiet
+    tmpfs:
+      - /tmp:mode=777,size=256M
+    volumes:
+      - database-data:/data/db
+    networks:
+      service-database:
+  cache:
+    image: redis/redis-stack-server:latest
+    container_name: cache
+    restart: always
+    tmpfs:
+      - /tmp:mode=777,size=256M
+    networks:
+      service-cache:
+  queue:
+    image: rabbitmq:3.11
+    container_name: queue
+    restart: always
+    tmpfs:
+      - /tmp:mode=777,size=256M
+    networks:
+      service-queue:
+  notification:
+    image: registry.gitlab.com/newsic-news/notification:master
+    container_name: notification
+    restart: always
+    read_only: true
+    cap_drop:
+      - ALL
+    depends_on:
+      - queue
+    networks:
+      service-queue:
+    tmpfs:
+      - /tmp:mode=777,size=256M
+  processor:
+    image: registry.gitlab.com/newsic-news/processor:master
+    command: queue
+    container_name: processor
+    restart: always
+    read_only: true
+    cap_drop:
+      - ALL
+    depends_on:
+      - database
+      - cache
+      - queue
+    networks:
+      service-database:
+      service-cache:
+      service-queue:
+    tmpfs:
+      - /tmp:mode=777,size=256M
+  crawler:
+    image: registry.gitlab.com/newsic-news/crawler:master
+    container_name: crawler
+    restart: always
+    read_only: true
+    cap_drop:
+      - ALL
+    depends_on:
+      - queue
+    networks:
+      service-queue:
+    tmpfs:
+      - /tmp:mode=777,size=256M
+  frontend:
+    image: registry.gitlab.com/newsic-news/frontend:master
+    container_name: frontend
+    restart: always
+    read_only: true
+    ports:
+      - "127.0.0.1:3000:3000/tcp"
+    cap_drop:
+      - ALL
+    depends_on:
+      - database
+      - cache
+      - notification
+    networks:
+      service-database:
+      service-cache:
+      service-queue:
+    tmpfs:
+      - /tmp:mode=777,size=256M
+volumes:
+  database-data:
+networks:
+  service-database:
+  service-queue:
+  service-cache:

@@ -1,0 +1,9 @@
+{
+    "verbose": false,
+    "watch": ["src/"],
+    "ext": "js,ts,json",
+    "ignore": ["*.test.[j|t]s"],
+    "events": {
+        "restart": "npm run build"
+    }
+}

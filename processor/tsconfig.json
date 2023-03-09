@@ -1,0 +1,12 @@
+{
+    "extends": "@tsconfig/node18-strictest-esm/tsconfig.json",
+    "compilerOptions": {
+        "module": "node16",
+        "allowJs": true,
+        "moduleResolution": "node",
+        "preserveConstEnums": true,
+        "outDir": "dist"
+    },
+    "include": ["src/**/*"],
+    "exclude": ["node_modules", "**/*.spec.ts"]
+}

@@ -1,0 +1,18 @@
+import type { ArticleSource } from "./models";
+
+// Categories are set up by the `processor` service and defined
+// in `src/setup/config.ts` of the processor codebase.
+const sources: Array<ArticleSource> = [
+    { location: 'international', category: 'world', url: 'http://feeds.bbci.co.uk/news/world/rss.xml' },
+    { location: 'international', category: 'world', url: 'https://rss.nytimes.com/services/xml/rss/nyt/World.xml' },
+    { location: 'international', category: 'business', url: 'http://feeds.bbci.co.uk/news/business/rss.xml' },
+    { location: 'international', category: 'business', url: 'https://www.independent.co.uk/news/business/rss' },
+    { location: 'international', category: 'business', url: 'https://rss.nytimes.com/services/xml/rss/nyt/Business.xml' },
+    { location: 'international', category: 'technology', url: 'https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml' },
+    { location: 'international', category: 'science', url: 'https://www.independent.co.uk/news/science/rss' },
+    { location: 'international', category: 'science', url: 'https://rss.nytimes.com/services/xml/rss/nyt/Science.xml' },
+    { location: 'international', category: 'science', url: 'https://rss.nytimes.com/services/xml/rss/nyt/Space.xml' },
+    { location: 'gb', category: 'politics', url: 'http://feeds.bbci.co.uk/news/politics/rss.xml' },
+];
+
+export default sources;
